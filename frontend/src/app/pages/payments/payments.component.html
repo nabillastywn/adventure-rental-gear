@@ -1,0 +1,408 @@
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<p-toolbar styleClass="mb-4">
+
+    <ng-template pTemplate="start">
+
+        <div>
+
+            <h2 class="page-title">
+                Payment Management
+            </h2>
+
+            <small class="page-subtitle">
+                Monitor all payment transactions
+            </small>
+
+        </div>
+
+    </ng-template>
+
+    <ng-template pTemplate="end">
+
+        <button pButton icon="pi pi-refresh" severity="secondary" outlined class="mr-2" (click)="refresh()">
+        </button>
+
+        <button pButton icon="pi pi-download" label="Export" [disabled]="true">
+        </button>
+
+    </ng-template>
+
+</p-toolbar>
+
+<!-- ===================================================== -->
+<!-- KPI -->
+<!-- ===================================================== -->
+
+<div class="grid mb-4">
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Transactions
+                    </div>
+
+                    <div class="stat-value">
+                        {{ stats.total }}
+                    </div>
+
+                </div>
+
+                <i class="pi pi-credit-card stat-icon text-primary"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Paid
+                    </div>
+
+                    <div class="stat-value">
+                        {{ stats.paid }}
+                    </div>
+
+                </div>
+
+                <i class="pi pi-check-circle stat-icon text-green-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Pending
+                    </div>
+
+                    <div class="stat-value">
+                        {{ stats.pending }}
+                    </div>
+
+                </div>
+
+                <i class="pi pi-clock stat-icon text-orange-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Revenue
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ formatCurrency(stats.revenue) }}
+
+                    </div>
+
+                </div>
+
+                <i class="pi pi-wallet stat-icon text-emerald-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TABLE -->
+<!-- ===================================================== -->
+
+<p-card>
+
+    <div class="flex justify-content-between align-items-center mb-4">
+
+        <h3 class="m-0">
+            Payment Transactions
+        </h3>
+
+        <p-iconfield iconPosition="left">
+
+            <p-inputicon>
+                <i class="pi pi-search"></i>
+            </p-inputicon>
+
+            <input pInputText placeholder="Search payment..." (input)="filter($event)" />
+
+        </p-iconfield>
+
+    </div>
+
+    <p-table #dt [value]="payments" [loading]="loading" [rows]="10" [paginator]="true" responsiveLayout="scroll"
+        dataKey="id" styleClass="p-datatable-sm" [globalFilterFields]="[
+            'rental_id',
+            'payment_method',
+            'payment_status'
+        ]">
+
+        <!-- ================= HEADER ================= -->
+
+        <ng-template pTemplate="header">
+
+            <tr>
+
+                <th>Payment ID</th>
+
+                <th>Rental</th>
+
+                <th>Method</th>
+
+                <th>Created</th>
+
+                <th>Paid At</th>
+
+                <th>Total</th>
+
+                <th>Status</th>
+
+                <th style="width:120px">
+                    Action
+                </th>
+
+            </tr>
+
+        </ng-template>
+
+        <!-- ================= BODY ================= -->
+
+        <ng-template pTemplate="body" let-payment>
+
+            <tr>
+
+                <td>
+
+                    <strong class="invoice">
+
+                        #{{ payment.id }}
+
+                    </strong>
+
+                </td>
+
+                <td>
+
+                    <div class="font-semibold">
+
+                        Rental #{{ payment.rental_id }}
+
+                    </div>
+
+                </td>
+
+                <td>
+
+                    {{ formatMethod(payment.payment_method) }}
+
+                </td>
+
+                <td>
+
+                    {{ payment.created_at | date:'dd MMM yyyy HH:mm' }}
+
+                </td>
+
+                <td>
+
+                    <span *ngIf="payment.paid_at; else unpaid">
+
+                        {{ payment.paid_at | date:'dd MMM yyyy HH:mm' }}
+
+                    </span>
+
+                    <ng-template #unpaid>
+
+                        <span class="text-color-secondary">
+
+                            -
+
+                        </span>
+
+                    </ng-template>
+
+                </td>
+
+                <td>
+
+                    <strong class="amount">
+
+                        {{ formatCurrency(payment.amount) }}
+
+                    </strong>
+
+                </td>
+
+                <td>
+
+                    <p-tag [value]="payment.payment_status" [severity]="getSeverity(payment.payment_status)">
+                    </p-tag>
+
+                </td>
+
+                <td>
+
+                    <button pButton icon="pi pi-eye" severity="info" rounded outlined (click)="view(payment)">
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </ng-template>
+
+        <!-- ================= EMPTY ================= -->
+
+        <ng-template pTemplate="emptymessage">
+
+            <tr>
+
+                <td colspan="8">
+
+                    <div class="text-center p-6">
+
+                        <i class="pi pi-wallet" style="font-size:3rem">
+                        </i>
+
+                        <h3 class="mt-3">
+
+                            No Payments Found
+
+                        </h3>
+
+                        <p>
+
+                            Payment transaction data is empty.
+
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        </ng-template>
+
+    </p-table>
+
+</p-card>
+
+<p-dialog header="Payment Detail" [(visible)]="displayDialog" [modal]="true" [style]="{ width: '45rem' }">
+
+    <div *ngIf="selectedPayment" class="grid">
+
+        <div class="col-6">
+
+            <strong>Payment ID</strong><br>
+
+            #{{ selectedPayment.id }}
+
+        </div>
+
+        <div class="col-6">
+
+            <strong>Rental</strong><br>
+
+            #{{ selectedPayment.rental_id }}
+
+        </div>
+
+        <div class="col-6">
+
+            <strong>Payment Method</strong><br>
+
+            {{ formatMethod(selectedPayment.payment_method) }}
+
+        </div>
+
+        <div class="col-6">
+
+            <strong>Amount</strong><br>
+
+            {{ formatCurrency(selectedPayment.amount) }}
+
+        </div>
+
+        <div class="col-6">
+
+            <strong>Created</strong><br>
+
+            {{ selectedPayment.created_at | date:'dd MMM yyyy HH:mm' }}
+
+        </div>
+
+        <div class="col-6">
+
+            <strong>Paid At</strong><br>
+
+            {{ selectedPayment.paid_at || '-' }}
+
+        </div>
+
+        <div class="col-12">
+
+            <label class="font-semibold mb-2 block">
+                Payment Status
+            </label>
+
+            <p-select [options]="statuses" optionLabel="label" optionValue="value"
+                [(ngModel)]="selectedPayment.payment_status" appendTo="body" styleClass="w-full">
+            </p-select>
+
+        </div>
+
+    </div>
+
+    <ng-template pTemplate="footer">
+
+        <button pButton label="Close" severity="secondary" (click)="displayDialog=false">
+        </button>
+
+        <button pButton label="Update Status" icon="pi pi-save" (click)="updateStatus()">
+        </button>
+
+    </ng-template>
+
+</p-dialog>
+<p-toast></p-toast>

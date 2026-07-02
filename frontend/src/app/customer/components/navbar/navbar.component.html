@@ -1,0 +1,48 @@
+<nav class="navbar">
+
+    <div class="logo" routerLink="/">
+        🏕 Adventure Gear Rental
+    </div>
+
+    <div class="menu">
+
+        <a routerLink="/">Home</a>
+
+        <a routerLink="/catalog">
+            Catalog
+        </a>
+
+        <a href="#">
+            About
+        </a>
+
+        <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20layanan%20rental%20Anda."
+            target="_blank">
+            Contact
+        </a>
+
+        <a href="/history">
+            History
+        </a>
+
+    </div>
+
+    <div class="actions">
+
+        <p-iconfield>
+
+            <p-inputicon class="pi pi-search"></p-inputicon>
+
+            <input pInputText placeholder="Search gear..." />
+
+        </p-iconfield>
+
+        <button pButton icon="pi pi-shopping-cart" severity="contrast" routerLink="/cart">
+        </button>
+
+        <button pButton icon="pi pi-user" label="Login" routerLink="/login">
+        </button>
+
+    </div>
+
+</nav>

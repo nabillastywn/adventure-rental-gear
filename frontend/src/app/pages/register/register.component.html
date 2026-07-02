@@ -1,0 +1,34 @@
+<p-toast></p-toast>
+
+<div class="flex justify-content-center align-items-center min-h-screen">
+    <p-card header="Register Account" styleClass="w-25rem">
+
+        <div class="flex flex-column gap-3">
+
+            <!-- USERNAME -->
+            <div>
+                <label>Username</label>
+                <input pInputText [(ngModel)]="username" placeholder="Enter username" class="w-full" />
+            </div>
+
+            <!-- PASSWORD -->
+            <div>
+                <label>Password</label>
+                <input pInputText type="password" [(ngModel)]="password" placeholder="Enter password" class="w-full" />
+            </div>
+
+            <!-- BUTTON -->
+            <button pButton label="Register" icon="pi pi-user-plus" (click)="register()" [loading]="loading"
+                class="w-full"></button>
+
+            <!-- LINK LOGIN -->
+            <div class="text-center mt-3">
+                <small>
+                    Sudah punya akun?
+                    <a routerLink="/login">Login</a>
+                </small>
+            </div>
+        </div>
+
+    </p-card>
+</div>

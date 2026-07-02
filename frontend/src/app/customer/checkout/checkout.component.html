@@ -1,0 +1,62 @@
+<div class="checkout-container">
+
+    <h1>Checkout</h1>
+
+    <div class="checkout-grid">
+
+        <!-- LEFT: FORM -->
+        <div class="form-section">
+
+            <p-card header="Customer Information">
+
+                <input pInputText [(ngModel)]="customer.name" placeholder="Full Name" />
+
+                <input pInputText [(ngModel)]="customer.phone" placeholder="Phone Number" />
+
+                <input pInputText [(ngModel)]="customer.address" placeholder="Address" />
+
+            </p-card>
+
+            <p-card header="Rental Schedule" class="mt">
+
+                <label>Rent Date</label>
+                <p-calendar [(ngModel)]="rentDate" dateFormat="yy-mm-dd">
+                </p-calendar>
+
+                <label>Return Date</label>
+                <p-calendar [(ngModel)]="returnDate" dateFormat="yy-mm-dd">
+                </p-calendar>
+
+            </p-card>
+
+        </div>
+
+        <!-- RIGHT: SUMMARY -->
+        <div class="summary-section">
+
+            <p-card header="Order Summary">
+
+                <div *ngFor="let item of cartItems" class="item">
+
+                    <span>{{ item.name }} x {{ item.quantity }}</span>
+
+                    <span>
+                        Rp {{ item.price * item.quantity | number }}
+                    </span>
+
+                </div>
+
+                <hr>
+
+                <h3>Total: Rp {{ getTotal() | number }}</h3>
+
+                <button pButton label="Confirm Order" icon="pi pi-check" class="w-full" (click)="submitOrder()">
+                </button>
+
+            </p-card>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,43 @@
+footer {
+  background: #1f2937;
+
+  color: white;
+
+  margin-top: 80px;
+}
+
+.container {
+  max-width: 1300px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: 2fr 1fr 1fr;
+
+  gap: 60px;
+
+  padding: 60px;
+}
+
+.container a {
+  display: block;
+
+  margin: 10px 0;
+
+  color: white;
+
+  text-decoration: none;
+}
+
+.container a:hover {
+  color: #4caf50;
+}
+
+.copyright {
+  text-align: center;
+
+  padding: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}

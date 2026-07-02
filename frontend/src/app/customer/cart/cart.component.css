@@ -1,0 +1,26 @@
+.cart-container {
+  padding: 40px 6%;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.summary {
+  margin-top: 30px;
+  text-align: right;
+}
+
+.empty {
+  text-align: center;
+  padding: 80px 0;
+}

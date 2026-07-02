@@ -1,0 +1,281 @@
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<p-toolbar styleClass="mb-4">
+
+    <ng-template pTemplate="start">
+        <div>
+            <h2 class="page-title">
+                Review Management
+            </h2>
+
+            <small class="page-subtitle">
+                Monitor customer reviews and ratings
+            </small>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="end">
+        <button pButton icon="pi pi-refresh" severity="secondary" outlined (click)="refresh()" label="Refresh">
+        </button>
+    </ng-template>
+
+</p-toolbar>
+
+<!-- ===================================================== -->
+<!-- KPI -->
+<!-- ===================================================== -->
+
+<div class="grid mb-4">
+
+    <div class="col-12 md:col-6 xl:col-3">
+        <p-card>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">
+                        Total Reviews
+                    </div>
+
+                    <div class="stat-value">
+                        {{ stats.total }}
+                    </div>
+                </div>
+
+                <i class="pi pi-comments stat-icon text-primary"></i>
+            </div>
+        </p-card>
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+        <p-card>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">
+                        Average Rating
+                    </div>
+
+                    <div class="stat-value">
+                        {{ stats.average }}
+                    </div>
+                </div>
+
+                <i class="pi pi-star-fill stat-icon text-yellow-500"></i>
+            </div>
+        </p-card>
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+        <p-card>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">
+                        5 Star Reviews
+                    </div>
+
+                    <div class="stat-value">
+                        {{ stats.fiveStar }}
+                    </div>
+                </div>
+
+                <i class="pi pi-thumbs-up stat-icon text-green-500"></i>
+            </div>
+        </p-card>
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+        <p-card>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">
+                        Latest Review
+                    </div>
+
+                    <div class="stat-value" style="font-size:1rem">
+                        {{ formatDate(stats.latest) }}
+                    </div>
+                </div>
+
+                <i class="pi pi-clock stat-icon text-blue-500"></i>
+            </div>
+        </p-card>
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TABLE -->
+<!-- ===================================================== -->
+
+<p-card>
+
+    <div class="flex justify-content-between align-items-center mb-4">
+
+        <h3 class="m-0">
+            Customer Reviews
+        </h3>
+
+        <p-iconfield iconPosition="left">
+
+            <p-inputicon>
+                <i class="pi pi-search"></i>
+            </p-inputicon>
+
+            <input pInputText placeholder="Search review..." (input)="filter($event)" />
+
+        </p-iconfield>
+
+    </div>
+
+    <p-table #dt [value]="reviews" [loading]="loading" [rows]="10" [paginator]="true" responsiveLayout="scroll"
+        dataKey="id" [globalFilterFields]="[
+            'username',
+            'product_name',
+            'comment'
+        ]">
+
+        <ng-template pTemplate="header">
+            <tr>
+
+                <th>Review ID</th>
+
+                <th>Rental</th>
+
+                <th>Customer</th>
+
+                <th>Product</th>
+
+                <th>Rating</th>
+
+                <th>Comment</th>
+
+                <th>Date</th>
+
+                <th style="width:120px">
+                    Action
+                </th>
+
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-review>
+
+            <tr>
+
+                <td>
+                    #{{ review.id }}
+                </td>
+
+                <td>
+                    #{{ review.rental_id }}
+                </td>
+
+                <td>
+                    {{ review.username }}
+                </td>
+
+                <td>
+                    {{ review.product_name }}
+                </td>
+
+                <td>
+                    <p-rating [(ngModel)]="review.rating" [readonly]="true">
+                    </p-rating>
+                </td>
+
+                <td>
+                    {{ review.comment }}
+                </td>
+
+                <td>
+                    {{ formatDate(review.created_at) }}
+                </td>
+
+                <td>
+
+                    <button pButton icon="pi pi-eye" severity="info" rounded outlined (click)="view(review)">
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </ng-template>
+
+    </p-table>
+
+</p-card>
+
+<!-- ===================================================== -->
+<!-- DETAIL -->
+<!-- ===================================================== -->
+
+<p-dialog header="Review Detail" [(visible)]="displayDialog" [modal]="true" [style]="{ width: '45rem' }">
+
+    <div *ngIf="selectedReview" class="grid">
+
+        <div class="col-6">
+            <strong>Review ID</strong>
+            <br>
+            #{{ selectedReview.id }}
+        </div>
+
+        <div class="col-6">
+            <strong>Rental ID</strong>
+            <br>
+            #{{ selectedReview.rental_id }}
+        </div>
+
+        <div class="col-6">
+            <strong>Customer</strong>
+            <br>
+            {{ selectedReview.username }}
+        </div>
+
+        <div class="col-6">
+            <strong>Product</strong>
+            <br>
+            {{ selectedReview.product_name }}
+        </div>
+
+        <div class="col-12">
+
+            <strong>Rating</strong>
+
+            <br>
+
+            <p-rating [ngModel]="selectedReview.rating" [readonly]="true">
+            </p-rating>
+
+        </div>
+
+        <div class="col-12">
+
+            <strong>Comment</strong>
+
+            <br>
+
+            {{ selectedReview.comment }}
+
+        </div>
+
+        <div class="col-12">
+
+            <strong>Created At</strong>
+
+            <br>
+
+            {{ formatDate(selectedReview.created_at) }}
+
+        </div>
+
+    </div>
+
+    <ng-template pTemplate="footer">
+
+        <button pButton label="Close" severity="secondary" (click)="displayDialog = false">
+        </button>
+
+    </ng-template>
+
+</p-dialog>

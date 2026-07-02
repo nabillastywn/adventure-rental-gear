@@ -1,0 +1,29 @@
+<div class="payment-container">
+
+    <h1>Payment</h1>
+
+    <p-card>
+
+        <h3>Rental ID: #{{ rentalId }}</h3>
+
+        <p-tag [value]="status" [severity]="status === 'PAID' ? 'success' : 'warning'">
+        </p-tag>
+
+        <div class="qr-section">
+
+            <img src="assets/images/qris.png" alt="QRIS">
+
+            <p>Scan QRIS or click pay button</p>
+
+        </div>
+
+        <button pButton label="Pay Now" icon="pi pi-credit-card" (click)="payNow()" [disabled]="status === 'PAID'">
+        </button>
+
+        <button *ngIf="status === 'PAID'" pButton label="Go to Home" icon="pi pi-home" class="p-button-success"
+            routerLink="/home">
+        </button>
+
+    </p-card>
+
+</div>

@@ -1,0 +1,81 @@
+<!-- FEATURED PRODUCTS -->
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <span class="hero-badge">
+                🚀 Rental Equipment Platform
+            </span>
+
+            <h1>
+                Rent Quality Equipment
+                <br>
+                Quickly & Easily
+            </h1>
+
+            <p>
+                Browse a wide range of rental equipment with affordable prices.
+                Book online, choose your rental period, and enjoy a seamless rental experience.
+            </p>
+
+            <div class="hero-actions">
+
+                <button pButton label="Browse Products" icon="pi pi-shopping-bag" routerLink="/catalog">
+                </button>
+
+                <button pButton label="How It Works" icon="pi pi-info-circle" severity="secondary" outlined>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900" alt="Rental Equipment">
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>Featured Products</h2>
+
+    <div class="product-grid">
+
+        <p-card *ngFor="let product of featuredProducts">
+
+            <!-- IMAGE (fallback kalau belum ada image) -->
+            <img [src]="product.image || 'https://placehold.co/600x400?text=No+Image'" [alt]="product.name"
+                class="product-image">
+
+            <h3>{{ product.name }}</h3>
+
+            <p class="text-sm">
+                {{ product.description }}
+            </p>
+
+            <h4>
+                Rp {{ product.rental_price | number }}
+                <small>/day</small>
+            </h4>
+
+            <p-tag [value]="product.category" severity="info">
+            </p-tag>
+
+            <br><br>
+
+            <button pButton label="View Detail" icon="pi pi-eye" [routerLink]="['/product', product.id]">
+            </button>
+
+        </p-card>
+
+    </div>
+
+</section>
