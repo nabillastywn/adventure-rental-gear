@@ -1,0 +1,9 @@
+.history-container {
+  padding: 40px 6%;
+}
+
+.filter-bar {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: flex-end;
+}

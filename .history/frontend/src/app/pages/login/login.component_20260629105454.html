@@ -1,0 +1,26 @@
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h2>Adventure Gear Rental</h2>
+        <p>Login to your account</p>
+
+        <form (ngSubmit)="login()">
+
+            <div class="field">
+                <label>Username</label>
+                <input type="text" pInputText [(ngModel)]="username" name="username" />
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" pInputText [(ngModel)]="password" name="password" />
+            </div>
+
+            <button pButton type="submit" label="Login" class="login-btn"></button>
+
+        </form>
+
+    </div>
+
+</div>

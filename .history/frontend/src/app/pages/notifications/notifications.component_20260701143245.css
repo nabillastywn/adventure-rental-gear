@@ -1,0 +1,222 @@
+:host {
+  display: block;
+}
+
+/* ===========================================================
+   PAGE
+=========================================================== */
+
+.page-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.page-subtitle {
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+/* ===========================================================
+   TOOLBAR
+=========================================================== */
+
+:host ::ng-deep .p-toolbar {
+  border: none;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* ===========================================================
+   CARD
+=========================================================== */
+
+:host ::ng-deep .p-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: 0.25s;
+}
+
+:host ::ng-deep .p-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ===========================================================
+   KPI
+=========================================================== */
+
+.stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  color: #fff;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  opacity: 0.9;
+}
+
+/* ===========================================================
+   TIMELINE
+=========================================================== */
+
+:host ::ng-deep .p-timeline-event-opposite {
+  display: none;
+}
+
+:host ::ng-deep .p-timeline-event-separator {
+  min-width: 60px;
+}
+
+.timeline-marker {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 1rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.timeline-marker.success {
+  background: #22c55e;
+}
+
+.timeline-marker.warning {
+  background: #f59e0b;
+}
+
+.timeline-marker.danger {
+  background: #ef4444;
+}
+
+.timeline-marker.info {
+  background: #3b82f6;
+}
+
+.timeline-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1.2rem;
+  transition: 0.25s;
+}
+
+.timeline-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.timeline-card h4 {
+  color: #1e293b;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-description {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* ===========================================================
+   TAG
+=========================================================== */
+
+:host ::ng-deep .p-tag {
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+}
+
+/* ===========================================================
+   BUTTON
+=========================================================== */
+
+:host ::ng-deep .p-button {
+  border-radius: 10px;
+}
+
+/* ===========================================================
+   EMPTY
+=========================================================== */
+
+.text-center i {
+  color: #94a3b8;
+}
+
+.text-center h3 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: #334155;
+}
+
+.text-center p {
+  color: #64748b;
+}
+
+/* ===========================================================
+   TYPOGRAPHY
+=========================================================== */
+
+.text-color-secondary {
+  color: #64748b;
+}
+
+small {
+  color: #64748b;
+}
+
+/* ===========================================================
+   RESPONSIVE
+=========================================================== */
+
+@media (max-width: 991px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .stat-value {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .stat-card {
+    gap: 1rem;
+  }
+
+  :host ::ng-deep .p-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  :host ::ng-deep .p-timeline-event-separator {
+    min-width: 45px;
+  }
+
+  .timeline-card {
+    padding: 1rem;
+  }
+}

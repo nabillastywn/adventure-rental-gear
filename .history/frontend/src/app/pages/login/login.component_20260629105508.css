@@ -1,0 +1,24 @@
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111827;
+}
+
+.login-card {
+  width: 320px;
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+}
+
+.field {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-btn {
+  width: 100%;
+}

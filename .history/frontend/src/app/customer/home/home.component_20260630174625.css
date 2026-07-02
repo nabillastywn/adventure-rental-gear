@@ -1,0 +1,121 @@
+.hero {
+  height: 80vh;
+
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url("/assets/images/hero.jpg") center/cover;
+
+  display: flex;
+
+  align-items: center;
+
+  color: white;
+
+  padding: 0 8%;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h1 {
+  font-size: 60px;
+
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 22px;
+
+  margin-bottom: 30px;
+
+  line-height: 1.6;
+}
+
+.section {
+  padding: 70px 8%;
+}
+
+.section h2 {
+  margin-bottom: 35px;
+
+  text-align: center;
+}
+
+.category-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 20px;
+}
+
+.category-card {
+  background: white;
+
+  border-radius: 12px;
+
+  padding: 40px;
+
+  text-align: center;
+
+  font-size: 40px;
+
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.category-card span {
+  display: block;
+
+  margin-top: 15px;
+
+  font-size: 20px;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 24px;
+}
+
+.product-image {
+  width: 100%;
+
+  height: 220px;
+
+  object-fit: cover;
+
+  border-radius: 8px;
+}
+
+.why-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 24px;
+}
+
+.why-card {
+  text-align: center;
+
+  padding: 40px;
+
+  border-radius: 12px;
+
+  background: #fff;
+
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+
+  font-size: 45px;
+}

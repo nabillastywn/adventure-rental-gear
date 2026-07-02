@@ -1,0 +1,66 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.header p {
+  margin: 5px 0 0;
+  color: #64748b;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* STAT CARD */
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: 0.2s;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+}
+
+.icon {
+  font-size: 28px;
+}
+
+/* COLORS */
+.users {
+  border-left: 4px solid #3b82f6;
+}
+.products {
+  border-left: 4px solid #22c55e;
+}
+.rentals {
+  border-left: 4px solid #f59e0b;
+}
+.payments {
+  border-left: 4px solid #ef4444;
+}
+
+/* ACTIVITY */
+.activity {
+  min-height: 200px;
+}

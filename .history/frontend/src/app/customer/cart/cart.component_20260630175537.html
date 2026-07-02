@@ -1,0 +1,62 @@
+<div class="cart-container">
+
+    <h1>My Cart</h1>
+
+    <p-table [value]="cartItems" *ngIf="cartItems.length > 0">
+
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-item>
+
+            <tr>
+
+                <td class="product">
+                    <img [src]="item.image">
+                    <span>{{item.name}}</span>
+                </td>
+
+                <td>Rp {{item.price | number}}</td>
+
+                <td>
+                    <p-inputNumber [(ngModel)]="item.quantity" (onInput)="updateCart()" [min]="1">
+                    </p-inputNumber>
+                </td>
+
+                <td>
+                    Rp {{item.price * item.quantity | number}}
+                </td>
+
+                <td>
+                    <button pButton icon="pi pi-trash" class="p-button-danger" (click)="removeItem(item.id)">
+                    </button>
+                </td>
+
+            </tr>
+
+        </ng-template>
+
+    </p-table>
+
+    <div *ngIf="cartItems.length === 0" class="empty">
+        <h3>Your cart is empty</h3>
+        <button pButton label="Go to Catalog" routerLink="/catalog"></button>
+    </div>
+
+    <div class="summary" *ngIf="cartItems.length > 0">
+
+        <h2>Total: Rp {{ getTotal() | number }}</h2>
+
+        <button pButton label="Checkout" icon="pi pi-credit-card" routerLink="/checkout">
+        </button>
+
+    </div>
+
+</div>

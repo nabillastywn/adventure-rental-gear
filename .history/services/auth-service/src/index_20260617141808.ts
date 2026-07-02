@@ -1,0 +1,88 @@
+import express from "express";
+import { pool } from "./config/database";
+import jwt from "jsonwebtoken";
+import { verifyToken } from "./middleware/authMiddleware";
+import bcrypt from "bcrypt";
+
+const app = express();
+const SECRET_KEY = "adventure-secret";
+
+app.use(express.json());
+
+app.get("/", (_, res) => {
+  res.json({
+    service: "auth-service",
+    version: "JWT-V2",
+  });
+});
+
+app.get("/profile", verifyToken, (req: any, res) => {
+  res.json({
+    user: req.user,
+  });
+});
+
+app.post("/register", async (req, res) => {
+  const { username, password } = req.body;
+
+  try {
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    await pool.query("INSERT INTO users (username, password) VALUES ($1, $2)", [
+      username,
+      hashedPassword,
+    ]);
+
+    res.json({
+      message: "User registered successfully",
+    });
+  } catch (err) {
+    res.status(500).json({
+      message: "Register failed",
+      error: err,
+    });
+  }
+});
+
+app.post("/login", async (req, res) => {
+  const { username, password } = req.body;
+
+  try {
+    const result = await pool.query("SELECT * FROM users WHERE username = $1", [
+      username,
+    ]);
+
+    const user = result.rows[0];
+
+    if (!user) {
+      return res.status(401).json({ message: "User not found" });
+    }
+
+    const isValid = await bcrypt.compare(password, user.password);
+
+    if (!isValid) {
+      return res.status(401).json({ message: "Invalid password" });
+    }
+
+    const token = jwt.sign(
+      {
+        userId: user.id,
+        username: user.username,
+        role: user.role,
+      },
+      SECRET_KEY,
+      { expiresIn: "1h" },
+    );
+
+    res.json({ token });
+  } catch (err) {
+    res.status(500).json({
+      message: "Login failed",
+      error: err,
+    });
+  }
+});
+
+app.listen(3001, () => {
+  console.log("Auth Service Running on Port 3001");
+});

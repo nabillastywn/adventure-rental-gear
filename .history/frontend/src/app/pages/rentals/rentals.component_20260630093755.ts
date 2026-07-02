@@ -1,0 +1,141 @@
+import { Component, OnInit, ViewChild, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+import { Table, TableModule } from 'primeng/table';
+import { ToolbarModule } from 'primeng/toolbar';
+import { CardModule } from 'primeng/card';
+import { ButtonModule } from 'primeng/button';
+import { TagModule } from 'primeng/tag';
+import { AvatarModule } from 'primeng/avatar';
+import { InputTextModule } from 'primeng/inputtext';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { TooltipModule } from 'primeng/tooltip';
+
+import { RentalsService, Rental } from '../../core/services/rentals.service';
+
+@Component({
+  selector: 'app-rentals',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+
+    TableModule,
+    ToolbarModule,
+    CardModule,
+    ButtonModule,
+    TagModule,
+    AvatarModule,
+    InputTextModule,
+    IconFieldModule,
+    InputIconModule,
+    TooltipModule,
+  ],
+  templateUrl: './rentals.component.html',
+  styleUrl: './rentals.component.css',
+})
+export class RentalsComponent implements OnInit {
+  @ViewChild('dt') dt!: Table;
+
+  private rentalsService = inject(RentalsService);
+
+  loading = false;
+
+  rentals: Rental[] = [];
+
+  stats = {
+    total: 0,
+    active: 0,
+    pending: 0,
+    returned: 0,
+  };
+
+  ngOnInit(): void {
+    this.loadRentals();
+  }
+
+  loadRentals(): void {
+    this.loading = true;
+
+    this.rentalsService.getRentals().subscribe({
+      next: (data) => {
+        this.rentals = data;
+
+        this.calculateStats();
+
+        this.loading = false;
+      },
+
+      error: (err) => {
+        console.error(err);
+
+        this.loading = false;
+      },
+    });
+  }
+
+  calculateStats(): void {
+    this.stats.total = this.rentals.length;
+
+    this.stats.active = this.rentals.filter(
+      (x) => x.status === 'ACTIVE',
+    ).length;
+
+    this.stats.pending = this.rentals.filter(
+      (x) => x.status === 'PENDING',
+    ).length;
+
+    this.stats.returned = this.rentals.filter(
+      (x) => x.status === 'RETURNED',
+    ).length;
+  }
+
+  refresh(): void {
+    this.loadRentals();
+  }
+
+  filter(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    this.dt.filterGlobal(input.value, 'contains');
+  }
+
+  formatCurrency(value: string | number): string {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      maximumFractionDigits: 0,
+    }).format(Number(value));
+  }
+
+  getStatusSeverity(status: string): 'success' | 'warn' | 'danger' | 'info' {
+    switch (status) {
+      case 'ACTIVE':
+        return 'info';
+
+      case 'RETURNED':
+        return 'success';
+
+      case 'PENDING':
+        return 'warn';
+
+      default:
+        return 'danger';
+    }
+  }
+
+  getAvatar(username: string): string {
+    return username
+      .split(' ')
+      .map((x) => x.charAt(0))
+      .join('')
+      .substring(0, 2)
+      .toUpperCase();
+  }
+
+  view(rental: Rental): void {
+    console.log(rental);
+  }
+}

@@ -1,0 +1,26 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export interface Inventory {
+  id: number;
+
+  product_id: number;
+
+  total_stock: number;
+
+  available_stock: number;
+
+  updated_at: string;
+}
+
+@Injectable({
+  providedIn: 'root',
+})
+export class InventoryService {
+  private http = inject(HttpClient);
+
+  getInventory(): Observable<Inventory[]> {
+    return this.http.get<Inventory[]>('/api/inventory');
+  }
+}

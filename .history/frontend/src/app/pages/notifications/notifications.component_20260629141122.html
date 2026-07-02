@@ -1,0 +1,238 @@
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<p-toolbar styleClass="mb-4">
+
+    <ng-template pTemplate="start">
+
+        <div>
+
+            <h2 class="page-title">
+                Notification Center
+            </h2>
+
+            <small class="page-subtitle">
+                Monitor system events and user activities
+            </small>
+
+        </div>
+
+    </ng-template>
+
+    <ng-template pTemplate="end">
+
+        <button pButton icon="pi pi-refresh" severity="secondary" outlined>
+        </button>
+
+        <button pButton icon="pi pi-check" label="Mark All Read" [disabled]="true">
+        </button>
+
+    </ng-template>
+
+</p-toolbar>
+
+<!-- ===================================================== -->
+<!-- KPI -->
+<!-- ===================================================== -->
+
+<div class="grid mb-4">
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Total Notifications
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ stats.total }}
+
+                    </div>
+
+                </div>
+
+                <i class="pi pi-bell stat-icon text-primary"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Unread
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ stats.unread }}
+
+                    </div>
+
+                </div>
+
+                <i class="pi pi-envelope stat-icon text-orange-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Today
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ stats.today }}
+
+                    </div>
+
+                </div>
+
+                <i class="pi pi-calendar stat-icon text-green-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Warning
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ stats.warning }}
+
+                    </div>
+
+                </div>
+
+                <i class="pi pi-exclamation-triangle stat-icon text-red-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TIMELINE -->
+<!-- ===================================================== -->
+
+<p-card>
+
+    <ng-template pTemplate="title">
+
+        Recent Activities
+
+    </ng-template>
+
+    <p-timeline [value]="notifications" align="left">
+
+        <ng-template pTemplate="marker" let-item>
+
+            <span class="timeline-marker" [ngClass]="item.type.toLowerCase()">
+
+                <i class="pi pi-bell"></i>
+
+            </span>
+
+        </ng-template>
+
+        <ng-template pTemplate="content" let-item>
+
+            <div class="timeline-card">
+
+                <div class="flex justify-content-between align-items-start mb-2">
+
+                    <div>
+
+                        <h4 class="m-0">
+
+                            {{ item.title }}
+
+                        </h4>
+
+                        <small class="text-color-secondary">
+
+                            {{ item.time }}
+
+                        </small>
+
+                    </div>
+
+                    <p-tag [value]="item.type" [severity]="severity(item.type)">
+
+                    </p-tag>
+
+                </div>
+
+                <p class="timeline-description">
+
+                    {{ item.description }}
+
+                </p>
+
+            </div>
+
+        </ng-template>
+
+    </p-timeline>
+
+    <div *ngIf="notifications.length === 0" class="text-center p-6">
+
+        <i class="pi pi-bell" style="font-size:3rem">
+        </i>
+
+        <h3>
+
+            No Notifications
+
+        </h3>
+
+        <p>
+
+            Everything is up to date.
+
+        </p>
+
+    </div>
+
+</p-card>

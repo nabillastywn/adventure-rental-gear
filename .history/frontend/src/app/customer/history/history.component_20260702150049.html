@@ -1,0 +1,13 @@
+<td>
+
+    <button pButton label="Detail" icon="pi pi-eye" class="p-button-text">
+    </button>
+
+    <button *ngIf="r.status === 'RETURNED' && !r.review_id" pButton severity="warning" icon="pi pi-star" label="Review"
+        (click)="giveReview(r)">
+    </button>
+
+    <p-tag *ngIf="r.review_id" value="Reviewed" severity="success">
+    </p-tag>
+
+</td>

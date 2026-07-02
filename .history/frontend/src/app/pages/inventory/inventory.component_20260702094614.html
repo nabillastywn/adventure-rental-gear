@@ -1,0 +1,280 @@
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<p-toolbar styleClass="mb-4">
+
+    <ng-template pTemplate="start">
+
+        <div>
+            <h2 class="page-title">
+                Inventory Management
+            </h2>
+
+            <small class="page-subtitle">
+                Monitor inventory stock across warehouses
+            </small>
+        </div>
+
+    </ng-template>
+
+    <ng-template pTemplate="end">
+
+        <button pButton icon="pi pi-refresh" severity="secondary" outlined class="mr-2" (click)="refresh()"
+            pTooltip="Refresh Inventory">
+        </button>
+
+        <button pButton icon="pi pi-plus" label="Stock In" (click)="openAddDialog()" pTooltip="Add Inventory">
+        </button>
+
+    </ng-template>
+
+</p-toolbar>
+
+<!-- ===================================================== -->
+<!-- KPI -->
+<!-- ===================================================== -->
+
+<div class="grid mb-4">
+
+    <div class="col-12 md:col-6 xl:col-3">
+        <p-card>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">Total Products</div>
+                    <div class="stat-value">{{ stats.totalItems }}</div>
+                </div>
+                <i class="pi pi-box stat-icon text-primary"></i>
+            </div>
+        </p-card>
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+        <p-card>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">Available</div>
+                    <div class="stat-value">{{ stats.available }}</div>
+                </div>
+                <i class="pi pi-check-circle stat-icon text-green-500"></i>
+            </div>
+        </p-card>
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+        <p-card>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">Total Stock</div>
+                    <div class="stat-value">{{ stats.totalStock }}</div>
+                </div>
+                <i class="pi pi-database stat-icon text-orange-500"></i>
+            </div>
+        </p-card>
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+        <p-card>
+            <div class="stat-card">
+                <div>
+                    <div class="stat-label">Low Stock</div>
+                    <div class="stat-value">{{ stats.lowStock }}</div>
+                </div>
+                <i class="pi pi-exclamation-triangle stat-icon text-red-500"></i>
+            </div>
+        </p-card>
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TABLE -->
+<!-- ===================================================== -->
+
+<p-card>
+
+    <div class="flex justify-content-between align-items-center mb-4">
+
+        <h3 class="m-0">Inventory List</h3>
+
+        <p-iconfield iconPosition="left">
+            <p-inputicon>
+                <i class="pi pi-search"></i>
+            </p-inputicon>
+
+            <input pInputText placeholder="Search inventory..." (input)="filter($event)" />
+        </p-iconfield>
+
+    </div>
+
+    <p-table #dt [value]="inventory" [loading]="loading" [rows]="10" [paginator]="true" responsiveLayout="scroll"
+        dataKey="id" [globalFilterFields]="['product_name','category']" styleClass="p-datatable-sm">
+
+        <!-- ===================== -->
+        <!-- HEADER -->
+        <!-- ===================== -->
+
+        <ng-template pTemplate="header">
+            <tr>
+
+                <th pSortableColumn="product_name">
+                    Product
+                    <p-sortIcon field="product_name"></p-sortIcon>
+                </th>
+
+                <th>Category</th>
+
+                <th>Rental Price</th>
+
+                <th>Total Stock</th>
+
+                <th>Available</th>
+
+                <th>Stock</th>
+
+                <th>Status</th>
+
+                <th style="width:120px">Action</th>
+
+            </tr>
+        </ng-template>
+
+        <!-- ===================== -->
+        <!-- BODY -->
+        <!-- ===================== -->
+
+        <ng-template pTemplate="body" let-item>
+
+            <tr>
+
+                <td>
+                    <div class="font-semibold">
+                        {{ item.product_name }}
+                    </div>
+
+                    <small class="text-color-secondary">
+                        Product #{{ item.product_id }}
+                    </small>
+                </td>
+
+                <td>
+                    {{ item.category }}
+                </td>
+
+                <td>
+                    {{ item.rental_price | currency:'IDR':'symbol':'1.0-0' }}
+                </td>
+
+                <td>
+                    <strong>{{ item.total_stock }}</strong>
+                </td>
+
+                <td>
+                    <strong>{{ item.available_stock }}</strong>
+                </td>
+
+                <td style="min-width:220px">
+
+                    <p-progressBar [value]="getStockPercent(item)">
+                    </p-progressBar>
+
+                    <small>
+                        {{ item.available_stock }}/{{ item.total_stock }}
+                    </small>
+
+                </td>
+
+                <td>
+                    <p-tag [value]="getStatus(item.available_stock)"
+                        [severity]="getStatusSeverity(getStatus(item.available_stock))">
+                    </p-tag>
+                </td>
+
+                <td>
+                    <button pButton icon="pi pi-eye" rounded outlined severity="info" (click)="view(item)">
+                    </button>
+                </td>
+
+            </tr>
+
+        </ng-template>
+
+        <!-- ===================== -->
+        <!-- EMPTY STATE -->
+        <!-- ===================== -->
+
+        <ng-template pTemplate="emptymessage">
+
+            <tr>
+                <td colspan="7">
+
+                    <div class="text-center p-6">
+
+                        <i class="pi pi-box" style="font-size:3rem"></i>
+
+                        <h3 class="mt-3">Inventory Empty</h3>
+
+                        <p>No inventory data available.</p>
+
+                    </div>
+
+                </td>
+            </tr>
+
+        </ng-template>
+
+    </p-table>
+
+</p-card>
+
+<p-dialog header="Inventory Detail" [(visible)]="displayDialog" [modal]="true" [style]="{ width: '400px' }"
+    (onHide)="closeDialog()">
+
+    <div *ngIf="selectedItem">
+        <p><b>Product ID:</b> {{ selectedItem.product_id }}</p>
+        <p><b>Total Stock:</b> {{ selectedItem.total_stock }}</p>
+        <p><b>Available:</b> {{ selectedItem.available_stock }}</p>
+        <p><b>Updated:</b> {{ selectedItem.updated_at | date:'medium' }}</p>
+    </div>
+
+</p-dialog>
+
+<p-dialog header="Stock In" [(visible)]="addDialog" [modal]="true" [style]="{ width: '600px', maxHeight: '90vh' }"
+    [contentStyle]="{ overflow: 'visible' }">
+
+    <div class="p-fluid">
+
+        <!-- PRODUCT DROPDOWN -->
+        <div class="field">
+            <label>Product</label>
+
+            <p-select [options]="products" optionLabel="name" optionValue="id" placeholder="Select Product"
+                [(ngModel)]="newInventory.product_id">
+
+                <ng-template let-item pTemplate="item">
+                    <div>
+                        <b>{{ item.name }}</b>
+                        <small class="block text-color-secondary">
+                            {{ item.category }} - Rp {{ item.rental_price }}
+                        </small>
+                    </div>
+                </ng-template>
+
+            </p-select>
+        </div>
+
+        <!-- STOCK -->
+        <div class="field mt-3">
+            <label>Stock</label>
+            <input pInputText type="number" [(ngModel)]="newInventory.stock" />
+        </div>
+
+        <div class="flex justify-content-end gap-2 mt-3">
+            <button pButton label="Cancel" class="p-button-secondary" (click)="addDialog=false"></button>
+
+            <button pButton label="Save" (click)="createInventory()"></button>
+        </div>
+
+    </div>
+
+</p-dialog>

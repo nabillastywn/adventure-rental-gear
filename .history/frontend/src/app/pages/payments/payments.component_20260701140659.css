@@ -1,0 +1,228 @@
+:host {
+  display: block;
+}
+
+/* ===========================================================
+   PAGE
+=========================================================== */
+
+.page-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.page-subtitle {
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+/* ===========================================================
+   TOOLBAR
+=========================================================== */
+
+:host ::ng-deep .p-toolbar {
+  border: none;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* ===========================================================
+   CARD
+=========================================================== */
+
+:host ::ng-deep .p-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: all 0.25s ease;
+}
+
+:host ::ng-deep .p-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  color: #fff;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  opacity: 0.9;
+}
+
+/* ===========================================================
+   TABLE
+=========================================================== */
+
+:host ::ng-deep .p-datatable {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+:host ::ng-deep .p-datatable-wrapper {
+  border-radius: 14px;
+}
+
+:host ::ng-deep .p-datatable-table {
+  border-collapse: collapse;
+}
+
+:host ::ng-deep .p-datatable thead > tr > th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 600;
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+:host ::ng-deep .p-datatable tbody > tr {
+  transition: 0.2s;
+}
+
+:host ::ng-deep .p-datatable tbody > tr:hover {
+  background: #f8fafc;
+}
+
+:host ::ng-deep .p-datatable tbody > tr > td {
+  padding: 1rem;
+  border-bottom: 1px solid #eef2f7;
+  vertical-align: middle;
+}
+
+/* ===========================================================
+   SEARCH
+=========================================================== */
+
+:host ::ng-deep .p-inputtext {
+  width: 320px;
+  border-radius: 10px;
+}
+
+:host ::ng-deep .p-inputtext:focus {
+  box-shadow: 0 0 0 0.15rem rgba(59, 130, 246, 0.18);
+}
+
+/* ===========================================================
+   BUTTON
+=========================================================== */
+
+:host ::ng-deep .p-button {
+  border-radius: 10px;
+}
+
+:host ::ng-deep .p-button-icon-only {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+/* ===========================================================
+   TAG
+=========================================================== */
+
+:host ::ng-deep .p-tag {
+  min-width: 85px;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+}
+
+/* ===========================================================
+   PAGINATOR
+=========================================================== */
+
+:host ::ng-deep .p-paginator {
+  border: none;
+  padding-top: 1rem;
+}
+
+/* ===========================================================
+   SPECIAL COLUMN
+=========================================================== */
+
+.invoice {
+  color: #2563eb;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.amount {
+  color: #16a34a;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+td:nth-child(3) {
+  font-weight: 500;
+  color: #475569;
+}
+
+td:nth-child(4) {
+  color: #64748b;
+}
+
+/* ===========================================================
+   EMPTY STATE
+=========================================================== */
+
+.text-center i {
+  color: #94a3b8;
+}
+
+.text-center h3 {
+  margin: 1rem 0 0.4rem;
+  color: #334155;
+}
+
+.text-center p {
+  color: #64748b;
+}
+
+/* ===========================================================
+   RESPONSIVE
+=========================================================== */
+
+@media (max-width: 991px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  :host ::ng-deep .p-inputtext {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .stat-card {
+    gap: 1rem;
+  }
+
+  :host ::ng-deep .p-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}

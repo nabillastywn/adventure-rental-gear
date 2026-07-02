@@ -1,0 +1,175 @@
+/* ======================================================
+   GLOBAL PAGE DARK
+====================================================== */
+
+:host {
+  display: block;
+  background: #0f172a; /* slate-900 */
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* ======================================================
+   PAGE TEXT
+====================================================== */
+
+.page-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.page-subtitle {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* ======================================================
+   TOOLBAR
+====================================================== */
+
+:host ::ng-deep .p-toolbar {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  margin-bottom: 1.5rem;
+  color: #e2e8f0;
+}
+
+/* ======================================================
+   CARD
+====================================================== */
+
+:host ::ng-deep .p-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: 0.25s;
+  color: #e2e8f0;
+}
+
+:host ::ng-deep .p-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ======================================================
+   STAT TEXT
+====================================================== */
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-bottom: 0.4rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+/* ======================================================
+   TABLE DARK
+====================================================== */
+
+:host ::ng-deep .p-datatable {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1e293b;
+}
+
+:host ::ng-deep .p-datatable-thead > tr > th {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-weight: 600;
+  padding: 1rem;
+  border-bottom: 1px solid #334155;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr {
+  background: #1e293b;
+  transition: 0.2s;
+  color: #e2e8f0;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr:hover {
+  background: #273449;
+}
+
+:host ::ng-deep .p-datatable-tbody > tr > td {
+  border-bottom: 1px solid #334155;
+  padding: 1rem;
+}
+
+/* ======================================================
+   INPUT DARK
+====================================================== */
+
+:host ::ng-deep .p-inputtext {
+  width: 320px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+}
+
+:host ::ng-deep .p-inputtext:focus {
+  box-shadow: 0 0 0 0.15rem rgba(59, 130, 246, 0.35);
+}
+
+/* ======================================================
+   BUTTON DARK FIX
+====================================================== */
+
+:host ::ng-deep .p-button {
+  border-radius: 10px;
+}
+
+/* ======================================================
+   DIALOG DARK
+====================================================== */
+
+:host ::ng-deep .p-dialog {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-radius: 12px;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-header {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+:host ::ng-deep .p-dialog .p-dialog-content {
+  background: #1e293b;
+}
+
+/* ======================================================
+   TAG DARK
+====================================================== */
+
+:host ::ng-deep .p-tag {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* ======================================================
+   EMPTY STATE
+====================================================== */
+
+.text-center i {
+  color: #64748b;
+}
+
+.text-center h3 {
+  color: #f8fafc;
+}
+
+.text-center p {
+  color: #94a3b8;
+}

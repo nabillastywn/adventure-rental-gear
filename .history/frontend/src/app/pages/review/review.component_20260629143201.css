@@ -1,0 +1,259 @@
+:host {
+  display: block;
+}
+
+/* ===========================================================
+   PAGE
+=========================================================== */
+
+.page-title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.page-subtitle {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* ===========================================================
+   TOOLBAR
+=========================================================== */
+
+:host ::ng-deep .p-toolbar {
+  border: none;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* ===========================================================
+   CARD
+=========================================================== */
+
+:host ::ng-deep .p-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: 0.25s;
+}
+
+:host ::ng-deep .p-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* ===========================================================
+   KPI
+=========================================================== */
+
+.stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  opacity: 0.9;
+}
+
+/* ===========================================================
+   TABLE
+=========================================================== */
+
+:host ::ng-deep .p-datatable {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+:host ::ng-deep .p-datatable-wrapper {
+  border-radius: 14px;
+}
+
+:host ::ng-deep .p-datatable-table {
+  border-collapse: collapse;
+}
+
+:host ::ng-deep .p-datatable thead > tr > th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 600;
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+:host ::ng-deep .p-datatable tbody > tr {
+  transition: 0.2s;
+}
+
+:host ::ng-deep .p-datatable tbody > tr:hover {
+  background: #f8fafc;
+}
+
+:host ::ng-deep .p-datatable tbody > tr > td {
+  padding: 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #eef2f7;
+}
+
+/* ===========================================================
+   AVATAR
+=========================================================== */
+
+:host ::ng-deep .p-avatar {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(245, 158, 11, 0.3);
+}
+
+/* ===========================================================
+   RATING
+=========================================================== */
+
+:host ::ng-deep .p-rating .p-rating-icon {
+  color: #fbbf24;
+  font-size: 1.15rem;
+  margin-right: 0.2rem;
+}
+
+:host ::ng-deep .p-rating .p-rating-icon.pi-star-fill {
+  color: #f59e0b;
+}
+
+/* ===========================================================
+   SEARCH
+=========================================================== */
+
+:host ::ng-deep .p-inputtext {
+  width: 320px;
+  border-radius: 10px;
+}
+
+:host ::ng-deep .p-inputtext:focus {
+  box-shadow: 0 0 0 0.15rem rgba(59, 130, 246, 0.18);
+}
+
+/* ===========================================================
+   TAG
+=========================================================== */
+
+:host ::ng-deep .p-tag {
+  border-radius: 999px;
+  font-weight: 600;
+  min-width: 95px;
+  justify-content: center;
+}
+
+/* ===========================================================
+   BUTTON
+=========================================================== */
+
+:host ::ng-deep .p-button {
+  border-radius: 10px;
+}
+
+:host ::ng-deep .p-button-icon-only {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+/* ===========================================================
+   PAGINATOR
+=========================================================== */
+
+:host ::ng-deep .p-paginator {
+  border: none;
+  padding-top: 1rem;
+}
+
+/* ===========================================================
+   COMMENT
+=========================================================== */
+
+.review-comment {
+  max-width: 360px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.text-color-secondary {
+  color: #64748b;
+}
+
+/* ===========================================================
+   EMPTY
+=========================================================== */
+
+.text-center i {
+  color: #94a3b8;
+}
+
+.text-center h3 {
+  margin: 1rem 0 0.5rem;
+  color: #334155;
+}
+
+.text-center p {
+  color: #64748b;
+}
+
+/* ===========================================================
+   RESPONSIVE
+=========================================================== */
+
+@media (max-width: 991px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .stat-value {
+    font-size: 1.6rem;
+  }
+
+  :host ::ng-deep .p-inputtext {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .stat-card {
+    gap: 1rem;
+  }
+
+  :host ::ng-deep .p-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  :host ::ng-deep .p-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .review-comment {
+    max-width: 220px;
+  }
+}

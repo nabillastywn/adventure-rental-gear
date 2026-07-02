@@ -1,0 +1,123 @@
+import { Component, OnInit, ViewChild, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+import { Table, TableModule } from 'primeng/table';
+import { ToolbarModule } from 'primeng/toolbar';
+import { CardModule } from 'primeng/card';
+import { ButtonModule } from 'primeng/button';
+import { TagModule } from 'primeng/tag';
+import { InputTextModule } from 'primeng/inputtext';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { ImageModule } from 'primeng/image';
+import { TooltipModule } from 'primeng/tooltip';
+
+import { DialogModule } from 'primeng/dialog';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ToastModule } from 'primeng/toast';
+import { InputTextareaModule } from 'primeng/inputtextarea';
+import { InputNumberModule } from 'primeng/inputnumber';
+
+import { MessageService, ConfirmationService } from 'primeng/api';
+
+import { Product, ProductsService } from '../../core/services/product.service';
+
+@Component({
+  selector: 'app-products',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    TableModule,
+    ToolbarModule,
+    CardModule,
+    ButtonModule,
+    TagModule,
+    InputTextModule,
+    IconFieldModule,
+    InputIconModule,
+    ImageModule,
+    TooltipModule,
+    DialogModule,
+    ConfirmDialogModule,
+    ToastModule,
+    InputTextareaModule,
+    InputNumberModule,
+  ],
+  providers: [MessageService, ConfirmationService],
+  templateUrl: './products.component.html',
+  styleUrl: './products.component.css',
+})
+export class ProductsComponent implements OnInit {
+  @ViewChild('dt') dt!: Table;
+  private messageService = inject(MessageService);
+  private confirmationService = inject(ConfirmationService);
+
+  private productService = inject(ProductsService);
+
+  loading = false;
+
+  stats = {
+    total: 8,
+    category: 4,
+    available: 6,
+    outStock: 2,
+  };
+
+  products: Product[] = [];
+
+  ngOnInit(): void {
+    this.loadProducts();
+  }
+
+  loadProducts() {
+    this.loading = true;
+
+    this.productService.getProducts().subscribe({
+      next: (data) => {
+        this.products = data;
+
+        this.stats.total = data.length;
+
+        this.stats.category = new Set(data.map((x) => x.category)).size;
+
+        this.stats.available = data.length;
+
+        this.stats.outStock = 0;
+
+        this.loading = false;
+      },
+
+      error: (err) => {
+        console.error(err);
+
+        this.loading = false;
+      },
+    });
+  }
+
+  refresh() {
+    this.loadProducts();
+  }
+
+  filter(event: Event) {
+    const input = event.target as HTMLInputElement;
+
+    this.dt.filterGlobal(input.value, 'contains');
+  }
+
+  statusSeverity(status: string) {
+    return status === 'Available' ? 'success' : 'danger';
+  }
+
+  formatPrice(price: string | number) {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+
+      currency: 'IDR',
+
+      maximumFractionDigits: 0,
+    }).format(Number(price));
+  }
+}

@@ -1,0 +1,242 @@
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<p-toolbar styleClass="mb-4">
+
+    <ng-template pTemplate="start">
+
+        <div>
+
+            <h2 class="page-title">
+                Notification Management
+            </h2>
+
+            <small class="page-subtitle">
+                Monitor all application notifications
+            </small>
+
+        </div>
+
+    </ng-template>
+
+    <ng-template pTemplate="end">
+
+        <button pButton icon="pi pi-refresh" severity="secondary" outlined (click)="refresh()">
+        </button>
+
+    </ng-template>
+
+</p-toolbar>
+
+<!-- KPI -->
+
+<div class="grid mb-4">
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">Total Notifications</div>
+
+                    <div class="stat-value">{{ stats.total }}</div>
+
+                </div>
+
+                <i class="pi pi-bell stat-icon text-primary"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">Unread</div>
+
+                    <div class="stat-value">{{ stats.unread }}</div>
+
+                </div>
+
+                <i class="pi pi-envelope stat-icon text-orange-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">Read</div>
+
+                    <div class="stat-value">{{ stats.read }}</div>
+
+                </div>
+
+                <i class="pi pi-check-circle stat-icon text-green-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">Latest</div>
+
+                    <div class="stat-value" style="font-size:1rem">
+
+                        {{ formatDate(stats.latest) }}
+
+                    </div>
+
+                </div>
+
+                <i class="pi pi-clock stat-icon text-blue-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+</div>
+
+<p-card>
+
+    <div class="flex justify-content-between align-items-center mb-4">
+
+        <h3 class="m-0">
+
+            Notifications
+
+        </h3>
+
+        <p-iconfield iconPosition="left">
+
+            <p-inputicon>
+
+                <i class="pi pi-search"></i>
+
+            </p-inputicon>
+
+            <input pInputText placeholder="Search..." (input)="filter($event)" />
+
+        </p-iconfield>
+
+    </div>
+
+    <p-table #dt [value]="notifications" [loading]="loading" [rows]="10" [paginator]="true" responsiveLayout="scroll"
+        dataKey="id" [globalFilterFields]="['title','message']">
+
+        <ng-template pTemplate="header">
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Title</th>
+
+                <th>Message</th>
+
+                <th>Status</th>
+
+                <th>Created</th>
+
+                <th style="width:180px">
+
+                    Action
+
+                </th>
+
+            </tr>
+
+        </ng-template>
+
+        <ng-template pTemplate="body" let-notification>
+
+            <tr>
+
+                <td>#{{ notification.id }}</td>
+
+                <td>
+
+                    <strong>
+
+                        {{ notification.title }}
+
+                    </strong>
+
+                </td>
+
+                <td>
+
+                    {{ notification.message }}
+
+                </td>
+
+                <td>
+
+                    <p-tag [value]="notification.is_read ? 'Read' : 'Unread'"
+                        [severity]="getSeverity(notification.is_read)">
+                    </p-tag>
+
+                </td>
+
+                <td>
+
+                    {{ formatDate(notification.created_at) }}
+
+                </td>
+
+                <td>
+
+                    <div class="flex gap-2">
+
+                        <button pButton icon="pi pi-eye" severity="info" rounded outlined (click)="view(notification)">
+                        </button>
+
+                        <button pButton icon="pi pi-check" severity="success" rounded outlined
+                            [disabled]="notification.is_read" (click)="markAsRead(notification)">
+                        </button>
+
+                        <button pButton icon="pi pi-trash" severity="danger" rounded outlined
+                            (click)="delete(notification)">
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        </ng-template>
+
+    </p-table>
+
+</p-card>

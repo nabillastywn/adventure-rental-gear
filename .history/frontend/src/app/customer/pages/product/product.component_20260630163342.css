@@ -1,0 +1,15 @@
+.grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+
+  gap: 25px;
+}
+
+.product-image {
+  width: 100%;
+
+  height: 220px;
+
+  object-fit: cover;
+}

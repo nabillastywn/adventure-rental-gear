@@ -1,0 +1,18 @@
+services:
+  auth-service:
+    build: ./services/auth-service
+    container_name: auth-service
+    ports:
+      - "3001:3001"
+
+  user-service:
+    build: ./services/user-service
+    container_name: user-service
+    ports:
+      - "3002:3002"
+
+  product-service:
+    build: ./services/product-service
+    container_name: product-service
+    ports:
+      - "3003:3003"

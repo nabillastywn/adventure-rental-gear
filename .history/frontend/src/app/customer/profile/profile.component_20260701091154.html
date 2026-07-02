@@ -1,0 +1,94 @@
+<div class="profile-container">
+
+    <p-card>
+
+        <div class="header">
+
+            <p-avatar icon="pi pi-user" size="xlarge" shape="circle">
+            </p-avatar>
+
+            <div>
+
+                <h2>{{user.name}}</h2>
+
+                <p>{{user.email}}</p>
+
+                <p>{{user.phone}}</p>
+
+            </div>
+
+        </div>
+
+    </p-card>
+
+    <p-card header="Personal Information">
+
+        <div class="info">
+
+            <p><strong>Name</strong></p>
+            <span>{{user.name}}</span>
+
+            <p><strong>Email</strong></p>
+            <span>{{user.email}}</span>
+
+            <p><strong>Phone</strong></p>
+            <span>{{user.phone}}</span>
+
+            <p><strong>Address</strong></p>
+            <span>{{user.address}}</span>
+
+        </div>
+
+        <button pButton label="Edit Profile" icon="pi pi-pencil">
+        </button>
+
+    </p-card>
+
+    <div class="summary">
+
+        <p-card>
+
+            <h2>{{summary.total}}</h2>
+
+            <p>Total Rental</p>
+
+        </p-card>
+
+        <p-card>
+
+            <h2>{{summary.active}}</h2>
+
+            <p>Active Rental</p>
+
+        </p-card>
+
+        <p-card>
+
+            <h2>{{summary.completed}}</h2>
+
+            <p>Completed Rental</p>
+
+        </p-card>
+
+    </div>
+
+    <p-card header="Recent Rentals">
+
+        <div *ngFor="let rental of recentRentals" class="recent">
+
+            <div>
+
+                <strong>#{{rental.id}}</strong>
+
+                {{rental.product}}
+
+            </div>
+
+            <p-tag [value]="rental.status" [severity]="rental.status == 'PAID' ? 'success' : 'info'">
+            </p-tag>
+
+        </div>
+
+    </p-card>
+
+</div>

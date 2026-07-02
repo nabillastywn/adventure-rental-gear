@@ -1,0 +1,39 @@
+.checkout-container {
+  padding: 40px 6%;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+/* FORM */
+.form-section input {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.mt {
+  margin-top: 20px;
+}
+
+/* SUMMARY */
+.summary-section .item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* BUTTON */
+.w-full {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}

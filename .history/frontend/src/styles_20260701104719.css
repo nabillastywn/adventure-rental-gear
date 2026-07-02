@@ -1,0 +1,8 @@
+/* Theme (pilih yang pasti ada) */
+/* @import "primeng/resources/themes/lara-light-blue/theme.css"; */
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: #f1f5f9;
+}

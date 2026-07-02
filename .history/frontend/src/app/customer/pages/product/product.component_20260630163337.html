@@ -1,0 +1,39 @@
+<div class="grid">
+
+    <p-card *ngFor="let p of products">
+
+        <img [src]="p.image_url" class="product-image">
+
+        <h2>
+
+            {{p.name}}
+
+        </h2>
+
+        <p>
+
+            {{p.description}}
+
+        </p>
+
+        <h3>
+
+            Rp {{p.price | number}}
+
+        </h3>
+
+        <span>
+
+            Stock :
+            {{p.stock}}
+
+        </span>
+
+        <br><br>
+
+        <button pButton label="Detail">
+        </button>
+
+    </p-card>
+
+</div>

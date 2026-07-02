@@ -1,0 +1,72 @@
+<div class="catalog-container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+
+        <input pInputText [(ngModel)]="search" placeholder="Search product..." class="search-box">
+
+    </div>
+
+    <div class="content">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+
+            <h3>Category</h3>
+
+            <p-dropdown [options]="categories" [(ngModel)]="selectedCategory" optionLabel="label" optionValue="value"
+                placeholder="All Category">
+            </p-dropdown>
+
+            <h3>Price Range</h3>
+
+            <p-slider [(ngModel)]="priceRange" [range]="true" [min]="0" [max]="100000">
+            </p-slider>
+
+            <p>
+                Rp {{ priceRange[0] | number }}
+                -
+                Rp {{ priceRange[1] | number }}
+            </p>
+
+        </div>
+
+        <!-- PRODUCT -->
+        <div class="product-area">
+
+            <h3>
+                Products ({{ products.length }})
+            </h3>
+
+            <div class="grid">
+
+                <p-card *ngFor="let p of products" class="product-card">
+
+                    <img [src]="p.image || 'https://placehold.co/600x400?text=No+Image'" class="product-img">
+
+                    <h3>{{ p.name }}</h3>
+
+                    <p>{{ p.description }}</p>
+
+                    <p class="price">
+                        Rp {{ p.rental_price | number }}
+                        / day
+                    </p>
+
+                    <p-tag [value]="p.category" severity="info">
+                    </p-tag>
+
+                    <br><br>
+
+                    <button pButton label="View Detail" icon="pi pi-eye" [routerLink]="['/product', p.id]">
+                    </button>
+
+                </p-card>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

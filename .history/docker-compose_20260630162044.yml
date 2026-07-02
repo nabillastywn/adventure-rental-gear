@@ -1,0 +1,232 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: adventure_rental
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      adventure-network:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - adventure-network
+
+  traefik:
+    image: traefik:v2.11
+    container_name: traefik
+
+    command:
+      - --api.dashboard=true
+      - --api.insecure=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+      - --log.level=DEBUG
+
+    ports:
+      - "80:80"
+      - "8080:8080"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - "traefik.enable=true"
+
+      # ===== GLOBAL CORS =====
+      - "traefik.http.middlewares.cors.headers.accesscontrolalloworiginlist=http://localhost:4200"
+      - "traefik.http.middlewares.cors.headers.accesscontrolallowmethods=GET,POST,PUT,PATCH,DELETE,OPTIONS"
+      - "traefik.http.middlewares.cors.headers.accesscontrolallowheaders=*"
+      - "traefik.http.middlewares.cors.headers.accesscontrolallowcredentials=true"
+    networks:
+      - adventure-network
+  auth-service:
+    build: ./services/auth-service
+    container_name: auth-service
+    ports:
+      - "3001:3001"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.auth.rule=PathPrefix(`/api/auth`)"
+      - "traefik.http.routers.auth.entrypoints=web"
+
+      - "traefik.http.middlewares.auth-rewrite.replacepathregex.regex=^/api/auth(.*)"
+      - "traefik.http.middlewares.auth-rewrite.replacepathregex.replacement=$$1"
+
+      # - "traefik.http.routers.auth.middlewares=auth-rewrite"
+
+      - "traefik.http.routers.auth.middlewares=auth-rewrite,cors"
+
+      - "traefik.http.services.auth.loadbalancer.server.port=3001"
+
+    networks:
+      - adventure-network
+
+  user-service:
+    build: ./services/user-service
+    container_name: user-service
+    ports:
+      - "3002:3002"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.user.rule=PathPrefix(`/api/users`)"
+      - "traefik.http.routers.user.entrypoints=web"
+
+      - "traefik.http.middlewares.user-rewrite.replacepathregex.regex=^/api/users(.*)"
+      - "traefik.http.middlewares.user-rewrite.replacepathregex.replacement=/users$$1"
+
+      # - "traefik.http.routers.user.middlewares=user-rewrite"
+      - "traefik.http.routers.user.middlewares=user-rewrite,cors"
+
+      - "traefik.http.services.user.loadbalancer.server.port=3002"
+
+    networks:
+      - adventure-network
+
+  product-service:
+    build: ./services/product-service
+    container_name: product-service
+    ports:
+      - "3003:3003"
+
+    labels:
+      - "traefik.enable=true"
+
+      - "traefik.http.routers.product.rule=PathPrefix(`/api/products`)"
+      - "traefik.http.routers.product.entrypoints=web"
+
+      - "traefik.http.middlewares.product-rewrite.replacepathregex.regex=^/api/products(.*)"
+      - "traefik.http.middlewares.product-rewrite.replacepathregex.replacement=/products$$1"
+
+      # - "traefik.http.routers.product.middlewares=product-rewrite"
+      - "traefik.http.routers.product.middlewares=product-rewrite,cors"
+
+      - "traefik.http.services.product.loadbalancer.server.port=3003"
+
+    networks:
+      - adventure-network
+  inventory-service:
+    build: ./services/inventory-service
+    container_name: inventory-service
+    ports:
+      - "3004:3004"
+
+    labels:
+      - "traefik.enable=true"
+
+      - "traefik.http.routers.inventory.rule=PathPrefix(`/api/inventory`)"
+      - "traefik.http.routers.inventory.entrypoints=web"
+
+      - "traefik.http.middlewares.inventory-rewrite.replacepathregex.regex=^/api/inventory(.*)"
+      - "traefik.http.middlewares.inventory-rewrite.replacepathregex.replacement=$$1"
+
+      # - "traefik.http.routers.inventory.middlewares=inventory-rewrite"
+      - "traefik.http.routers.inventory.middlewares=inventory-rewrite,cors"
+
+      - "traefik.http.services.inventory.loadbalancer.server.port=3004"
+
+    networks:
+      - adventure-network
+  rental-service:
+    build: ./services/rental-service
+    container_name: rental-service
+    ports:
+      - "3005:3005"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.rental.rule=PathPrefix(`/api/rentals`)"
+      - "traefik.http.routers.rental.entrypoints=web"
+
+      - "traefik.http.middlewares.rental-rewrite.replacepathregex.regex=^/api/rentals(.*)"
+      - "traefik.http.middlewares.rental-rewrite.replacepathregex.replacement=/rentals$$1"
+
+      # - "traefik.http.routers.rental.middlewares=rental-rewrite"
+      - "traefik.http.routers.rental.middlewares=rental-rewrite,cors"
+
+      - "traefik.http.services.rental.loadbalancer.server.port=3005"
+
+    networks:
+      - adventure-network
+  payment-service:
+    build: ./services/payment-service
+    container_name: payment-service
+    ports:
+      - "3006:3006"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.payment.rule=PathPrefix(`/api/payments`)"
+      - "traefik.http.routers.payment.entrypoints=web"
+
+      - "traefik.http.middlewares.payment-rewrite.replacepathregex.regex=^/api/payments(.*)"
+      - "traefik.http.middlewares.payment-rewrite.replacepathregex.replacement=/payments$$1"
+
+      # - "traefik.http.routers.payment.middlewares=payment-rewrite"
+      - "traefik.http.routers.payment.middlewares=payment-rewrite,cors"
+
+      - "traefik.http.services.payment.loadbalancer.server.port=3006"
+
+    networks:
+      - adventure-network
+  notification-service:
+    build: ./services/notification-service
+    container_name: notification-service
+    depends_on:
+      - rabbitmq
+      - postgres
+    ports:
+      - "3007:3007"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.notification.rule=PathPrefix(`/api/notifications`)"
+      - "traefik.http.routers.notification.entrypoints=web"
+
+      - "traefik.http.middlewares.notification-rewrite.replacepathregex.regex=^/api/notifications(.*)"
+      - "traefik.http.middlewares.notification-rewrite.replacepathregex.replacement=/notifications$$1"
+
+      # - "traefik.http.routers.notification.middlewares=notification-rewrite"
+      - "traefik.http.routers.notification.middlewares=notification-rewrite,cors"
+
+      - "traefik.http.services.notification.loadbalancer.server.port=3007"
+
+    networks:
+      - adventure-network
+  review-service:
+    build: ./services/review-service
+    container_name: review-service
+    ports:
+      - "3008:3008"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.review.rule=PathPrefix(`/api/reviews`)"
+      - "traefik.http.routers.review.entrypoints=web"
+
+      - "traefik.http.middlewares.review-rewrite.replacepathregex.regex=^/api/reviews(.*)"
+      - "traefik.http.middlewares.review-rewrite.replacepathregex.replacement=/reviews$$1"
+
+      # - "traefik.http.routers.review.middlewares=review-rewrite"
+      - "traefik.http.routers.review.middlewares=review-rewrite,cors"
+
+      - "traefik.http.services.review.loadbalancer.server.port=3008"
+
+    networks:
+      - adventure-network
+
+networks:
+  adventure-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

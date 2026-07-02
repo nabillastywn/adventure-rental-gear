@@ -1,0 +1,76 @@
+<div class="catalog-container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+
+        <input pInputText [(ngModel)]="search" placeholder="Search camping gear..." class="search-box" />
+
+        <p-dropdown [options]="sortOptions" [(ngModel)]="sortOption" placeholder="Sort By" class="sort-box">
+        </p-dropdown>
+
+        <button pButton label="Search" icon="pi pi-search">
+        </button>
+
+    </div>
+
+    <div class="content">
+
+        <!-- FILTER SIDEBAR -->
+        <div class="sidebar">
+
+            <h3>Category</h3>
+
+            <p-dropdown [options]="categories" [(ngModel)]="selectedCategory" placeholder="Select Category">
+            </p-dropdown>
+
+            <h3>Availability</h3>
+
+            <p-checkbox [(ngModel)]="availableOnly" binary="true" label="Available Only">
+            </p-checkbox>
+
+            <h3>Price Range</h3>
+
+            <p-slider [(ngModel)]="priceRange" [range]="true" [min]="0" [max]="100000">
+            </p-slider>
+
+            <p>
+                {{priceRange[0]}} - {{priceRange[1]}}
+            </p>
+
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="product-area">
+
+            <h3>Products ({{filteredProducts.length}})</h3>
+
+            <div class="grid">
+
+                <p-card *ngFor="let p of filteredProducts" class="product-card">
+
+                    <img [src]="p.image" class="product-img">
+
+                    <h3>{{p.name}}</h3>
+
+                    <p-rating [ngModel]="p.rating" [readonly]="true"></p-rating>
+
+                    <p class="price">
+                        Rp {{p.price | number}} / day
+                    </p>
+
+                    <p-tag [value]="p.available ? 'Available' : 'Out of Stock'"
+                        [severity]="p.available ? 'success' : 'danger'">
+                    </p-tag>
+
+                    <button pButton label="View Detail" icon="pi pi-eye" [routerLink]="['/product', p.id]">
+                    </button>
+
+                </p-card>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

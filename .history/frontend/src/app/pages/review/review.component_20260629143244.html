@@ -1,0 +1,117 @@
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<p-toolbar styleClass="mb-4">
+
+    <ng-template pTemplate="start">
+
+        <div>
+
+            <h2 class="page-title">
+                Customer Reviews
+            </h2>
+
+            <small class="page-subtitle">
+                Monitor customer ratings and feedback
+            </small>
+
+        </div>
+
+    </ng-template>
+
+    <ng-template pTemplate="end">
+
+        <button pButton icon="pi pi-refresh" severity="secondary" outlined class="mr-2" (click)="refresh()">
+        </button>
+
+        <button pButton icon="pi pi-download" label="Export" [disabled]="true">
+        </button>
+
+    </ng-template>
+
+</p-toolbar>
+
+<!-- ===================================================== -->
+<!-- KPI -->
+<!-- ===================================================== -->
+
+<div class="grid mb-4">
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Total Reviews
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ stats.total }}
+
+                    </div>
+
+                </div>
+
+                <i class="pi pi-comments stat-icon text-primary"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Average Rating
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ stats.average | number:'1.1-1' }}
+
+                    </div>
+
+                </div>
+
+                <i class="pi pi-star-fill stat-icon text-yellow-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Positive
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ stats.positive }}
+
+                    </div>
+
+                </div>
+
+                <i class="pi pi-thumbs-up stat-icon text-green-500

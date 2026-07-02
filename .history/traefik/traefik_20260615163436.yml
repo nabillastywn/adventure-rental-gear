@@ -1,0 +1,14 @@
+api:
+  dashboard: true
+
+entryPoints:
+  web:
+    address: ":80"
+
+providers:
+  docker:
+    exposedByDefault: false
+
+    networks:
+  adventure-network:
+    driver: bridge

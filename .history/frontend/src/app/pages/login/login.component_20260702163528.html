@@ -1,0 +1,34 @@
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <div class="brand">
+            <div class="logo">⛺</div>
+            <h1>Adventure Gear</h1>
+            <p>Rental Management System</p>
+        </div>
+
+        <form (ngSubmit)="login()" class="form">
+
+            <div class="field">
+                <label>Username</label>
+                <input pInputText [(ngModel)]="username" name="username" placeholder="Enter username" />
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" pInputText [(ngModel)]="password" name="password" placeholder="Enter password" />
+            </div>
+
+            <button pButton type="submit" label="Sign In" class="login-btn" style="color: white;"></button>
+            <button pButton label="Dashboard Customer" class="login-btn" style="color: white;" [href]="/"></button>
+
+            <small class="hint">
+                Demo: admin / admin
+            </small>
+
+        </form>
+
+    </div>
+
+</div>

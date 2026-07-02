@@ -1,0 +1,75 @@
+/* You can add global styles to this file, and also import other style files */
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+/* @import "primeng/resources/themes/aura-light-blue/theme.css"; */
+/* @import "primeng/resources/primeng.css"; */
+
+/* ===== FORCE DARK MODE TOTAL ===== */
+html,
+body {
+  height: 100%;
+  background: #0f172a !important; /* navy dark */
+  color: #e5e7eb !important;
+}
+
+/* semua container utama */
+body,
+.p-component,
+.p-card,
+.p-panel,
+.p-datatable,
+.p-dialog {
+  background-color: #111827 !important;
+  color: #e5e7eb !important;
+}
+
+/* sidebar */
+.sidebar,
+.layout-sidebar {
+  background: #0b1220 !important;
+}
+
+/* topbar/header */
+.header,
+.layout-topbar {
+  background: #0b1220 !important;
+}
+
+/* card stat */
+.card,
+.p-card {
+  background: #111827 !important;
+  border: 1px solid #1f2937 !important;
+}
+
+/* table */
+.p-datatable {
+  background: #111827 !important;
+}
+
+.p-datatable thead th {
+  background: #0b1220 !important;
+  color: #e5e7eb !important;
+}
+
+.p-datatable tbody tr {
+  background: #111827 !important;
+  color: #e5e7eb !important;
+}
+
+.p-datatable tbody tr:hover {
+  background: #1f2937 !important;
+}
+
+/* input search */
+input,
+.p-inputtext {
+  background: #0b1220 !important;
+  color: #e5e7eb !important;
+  border: 1px solid #374151 !important;
+}
+
+/* button neutral */
+button {
+  color: white !important;
+}

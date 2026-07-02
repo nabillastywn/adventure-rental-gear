@@ -1,0 +1,40 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environment/environment';
+import { API } from '../constant/api';
+
+export interface Rental {
+  id: number;
+
+  username: string;
+
+  product_name: string;
+
+  start_date: string;
+
+  end_date: string;
+
+  total_price: string;
+
+  status: string;
+}
+
+@Injectable({
+  providedIn: 'root',
+})
+export class RentalsService {
+  private http = inject(HttpClient);
+
+  private api = `${environment.apiUrl}/rentals`;
+
+  getRentals() {
+    return this.http.get<Rental[]>(this.api);
+  }
+
+  updateStatus(id: number, status: string) {
+    return this.http.put(`${this.api}/${id}/status`, {
+      status,
+    });
+  }
+}

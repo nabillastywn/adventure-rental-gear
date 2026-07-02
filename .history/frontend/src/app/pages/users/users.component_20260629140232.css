@@ -1,0 +1,19 @@
+.search-box {
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-bottom: 2px;
+}
+
+small {
+  color: #64748b;
+}
+
+:host ::ng-deep .p-toolbar {
+  border-radius: 12px;
+}
+
+:host ::ng-deep .p-datatable {
+  border-radius: 12px;
+}

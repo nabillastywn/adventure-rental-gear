@@ -1,0 +1,64 @@
+services:
+  traefik:
+    image: traefik:v3.0
+    container_name: traefik
+
+    command:
+      - --api.insecure=true
+      - --providers.docker=true
+      - --entrypoints.web.address=:80
+
+    ports:
+      - "80:80"
+      - "8080:8080"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    auth-service:
+      build: ./services/auth-service
+      container_name: auth-service
+      ports:
+        - "3001:3001"
+
+    user-service:
+      build: ./services/user-service
+      container_name: user-service
+      ports:
+        - "3002:3002"
+
+    product-service:
+      build: ./services/product-service
+      container_name: product-service
+      ports:
+        - "3003:3003"
+
+    inventory-service:
+      build: ./services/inventory-service
+      container_name: inventory-service
+      ports:
+        - "3004:3004"
+
+    rental-service:
+      build: ./services/rental-service
+      container_name: rental-service
+      ports:
+        - "3005:3005"
+
+    payment-service:
+      build: ./services/payment-service
+      container_name: payment-service
+      ports:
+        - "3006:3006"
+
+    notification-service:
+      build: ./services/notification-service
+      container_name: notification-service
+      ports:
+        - "3007:3007"
+
+    review-service:
+      build: ./services/review-service
+      container_name: review-service
+      ports:
+        - "3008:3008"

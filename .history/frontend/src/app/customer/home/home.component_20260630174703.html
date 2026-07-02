@@ -1,0 +1,123 @@
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Adventure Starts Here</h1>
+
+        <p>
+            Rent premium camping and hiking gear for your next adventure.
+        </p>
+
+        <button pButton label="Explore Catalog" icon="pi pi-arrow-right" routerLink="/catalog">
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CATEGORY -->
+
+<section class="section">
+
+    <h2>Popular Categories</h2>
+
+    <div class="category-grid">
+
+        <div class="category-card">
+            <div class="icon">🏕</div>
+            <h3>Camping</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="icon">🎒</div>
+            <h3>Hiking</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="icon">🥾</div>
+            <h3>Trekking</h3>
+        </div>
+
+        <div class="category-card">
+            <div class="icon">🛶</div>
+            <h3>Accessories</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURED PRODUCTS -->
+
+<section class="section">
+
+    <h2>Featured Products</h2>
+
+    <div class="product-grid">
+
+        <p-card *ngFor="let product of featuredProducts">
+
+            <img [src]="product.image" [alt]="product.name" class="product-image">
+
+            <h3>{{product.name}}</h3>
+
+            <p-rating [ngModel]="product.rating" [readonly]="true">
+            </p-rating>
+
+            <h4>
+                Rp {{ product.price | number }}
+                <small>/day</small>
+            </h4>
+
+            <p-tag [value]="product.available ? 'Available' : 'Unavailable'"
+                [severity]="product.available ? 'success' : 'danger'">
+            </p-tag>
+
+            <br><br>
+
+            <button pButton label="View Detail" icon="pi pi-eye" [routerLink]="['/product', product.id]">
+            </button>
+
+        </p-card>
+
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="section">
+
+    <h2>Why Choose Us?</h2>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <i class="pi pi-truck"></i>
+            <h3>Fast Delivery</h3>
+            <p>Quick equipment pickup and delivery.</p>
+        </div>
+
+        <div class="why-card">
+            <i class="pi pi-shield"></i>
+            <h3>Premium Quality</h3>
+            <p>Clean and well-maintained equipment.</p>
+        </div>
+
+        <div class="why-card">
+            <i class="pi pi-wallet"></i>
+            <h3>Affordable Price</h3>
+            <p>Rent without spending millions.</p>
+        </div>
+
+        <div class="why-card">
+            <i class="pi pi-headphones"></i>
+            <h3>24/7 Support</h3>
+            <p>Our team is always ready to help.</p>
+        </div>
+
+    </div>
+
+</section>

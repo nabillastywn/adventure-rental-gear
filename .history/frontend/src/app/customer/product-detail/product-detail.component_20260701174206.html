@@ -1,0 +1,83 @@
+<div class="detail-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="image-section">
+
+        <img [src]="selectedImage" class="main-image">
+
+        <div class="thumbnail">
+
+            <img *ngFor="let img of product.image" [src]="img" (click)="selectImage(img)"
+                [class.active]="img === selectedImage">
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT INFO -->
+    <div class="info-section">
+
+        <h1>{{product.name}}</h1>
+
+        <p-rating [ngModel]="product.rating" [readonly]="true"></p-rating>
+
+        <p class="price">
+            Rp {{product.price | number}} / day
+        </p>
+
+        <p-tag [value]="product.available ? 'Available' : 'Out of Stock'"
+            [severity]="product.available ? 'success' : 'danger'">
+        </p-tag>
+
+        <p class="stock">
+            Stock: {{product.stock}}
+        </p>
+
+        <p class="desc">
+            {{product.description}}
+        </p>
+
+        <!-- RENT FORM -->
+        <div class="rent-box">
+
+            <label>Quantity</label>
+            <p-inputNumber [(ngModel)]="quantity" [min]="1" [max]="product.stock"></p-inputNumber>
+
+            <label>Start Date</label>
+            <p-calendar [(ngModel)]="startDate" dateFormat="yy-mm-dd"></p-calendar>
+
+            <label>End Date</label>
+            <p-calendar [(ngModel)]="endDate" dateFormat="yy-mm-dd"></p-calendar>
+
+        </div>
+
+        <div class="actions">
+
+            <button pButton label="Add to Cart" icon="pi pi-shopping-cart" class="p-button-outlined"
+                (click)="addToCart()">
+            </button>
+
+            <button pButton label="Rent Now" icon="pi pi-check">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EXTRA INFO -->
+<div class="extra">
+
+    <p-card header="Product Features">
+
+        <ul>
+            <li>Waterproof material</li>
+            <li>Lightweight design</li>
+            <li>Easy setup</li>
+            <li>4-season usage</li>
+        </ul>
+
+    </p-card>
+
+</div>

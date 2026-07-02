@@ -1,0 +1,43 @@
+<div class="layout-wrapper">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo">
+            <h2>Adventure Gear Rent</h2>
+        </div>
+
+        <ul class="menu">
+            <!-- <li routerLink="/admin/dashboard" routerLinkActive="active">🏠 Dashboard</li> -->
+            <li routerLink="/admin/users" routerLinkActive="active">👤 Users</li>
+            <li routerLink="/admin/products" routerLinkActive="active">🎒 Products</li>
+            <li routerLink="/admin/inventory" routerLinkActive="active">📦 Inventory</li>
+            <li routerLink="/admin/rentals" routerLinkActive="active">📄 Rentals</li>
+            <li routerLink="/admin/payments" routerLinkActive="active">💳 Payments</li>
+            <li routerLink="/admin/notifications" routerLinkActive="active">🔔 Notifications</li>
+            <li routerLink="/admin/review" routerLinkActive="active">⭐ Reviews</li>
+        </ul>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="title">Dashboard</div>
+
+            <div class="user">
+                <span>Admin</span>
+                <button class="logout" (click)="logout()">
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <router-outlet></router-outlet>
+        </div>
+
+    </div>
+
+</div>

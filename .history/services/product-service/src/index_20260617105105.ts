@@ -1,0 +1,31 @@
+import express from "express";
+import { pool } from "./config/database";
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/", (_, res) => {
+  res.json({
+    service: "product-service",
+    status: "running",
+  });
+});
+
+app.get("/products", async (_, res) => {
+  try {
+    const result = await pool.query("SELECT * FROM products");
+
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      message: "Database Error",
+    });
+  }
+});
+
+app.listen(3003, () => {
+  console.log("Product Service Running on Port 3003");
+});

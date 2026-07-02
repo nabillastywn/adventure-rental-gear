@@ -1,0 +1,371 @@
+<!-- ===================================================== -->
+<!-- PAGE HEADER -->
+<!-- ===================================================== -->
+
+<p-toolbar styleClass="mb-4">
+
+    <ng-template pTemplate="start">
+
+        <div>
+
+            <h2 class="page-title">
+                Inventory Management
+            </h2>
+
+            <small class="page-subtitle">
+                Monitor inventory stock across warehouses
+            </small>
+
+        </div>
+
+    </ng-template>
+
+    <ng-template pTemplate="end">
+
+        <button pButton icon="pi pi-refresh" severity="secondary" outlined class="mr-2" (click)="refresh()"
+            pTooltip="Refresh Inventory">
+        </button>
+
+        <button pButton icon="pi pi-plus" label="Stock In" [disabled]="true" pTooltip="Coming Soon">
+        </button>
+
+    </ng-template>
+
+</p-toolbar>
+
+<!-- ===================================================== -->
+<!-- KPI -->
+<!-- ===================================================== -->
+
+<div class="grid mb-4">
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Total Products
+                    </div>
+
+                    <div class="stat-value">
+                        {{ stats.totalItems }}
+                    </div>
+
+                </div>
+
+                <i class="pi pi-box stat-icon text-primary"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Available
+                    </div>
+
+                    <div class="stat-value">
+                        {{ stats.available }}
+                    </div>
+
+                </div>
+
+                <i class="pi pi-check-circle stat-icon text-green-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Reserved
+                    </div>
+
+                    <div class="stat-value">
+                        {{ stats.reserved }}
+                    </div>
+
+                </div>
+
+                <i class="pi pi-shopping-cart stat-icon text-orange-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+    <div class="col-12 md:col-6 xl:col-3">
+
+        <p-card>
+
+            <div class="stat-card">
+
+                <div>
+
+                    <div class="stat-label">
+                        Low Stock
+                    </div>
+
+                    <div class="stat-value">
+                        {{ stats.lowStock }}
+                    </div>
+
+                </div>
+
+                <i class="pi pi-exclamation-triangle stat-icon text-red-500"></i>
+
+            </div>
+
+        </p-card>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- TABLE -->
+<!-- ===================================================== -->
+
+<p-card>
+
+    <div class="flex justify-content-between align-items-center mb-4">
+
+        <h3 class="m-0">
+
+            Inventory List
+
+        </h3>
+
+        <p-iconfield iconPosition="left">
+
+            <p-inputicon>
+
+                <i class="pi pi-search"></i>
+
+            </p-inputicon>
+
+            <input pInputText placeholder="Search inventory..." (input)="filter($event)" />
+
+        </p-iconfield>
+
+    </div>
+
+    <p-table #dt [value]="inventory" [loading]="loading" [rows]="10" [paginator]="true" responsiveLayout="scroll"
+        dataKey="id" [globalFilterFields]="['product','warehouse','status']" styleClass="p-datatable-sm">
+
+        <!-- ===================== -->
+        <!-- HEADER -->
+        <!-- ===================== -->
+
+        <ng-template pTemplate="header">
+
+            <tr>
+
+                <th pSortableColumn="product">
+
+                    Product
+
+                    <p-sortIcon field="product"></p-sortIcon>
+
+                </th>
+
+                <th pSortableColumn="warehouse">
+
+                    Warehouse
+
+                    <p-sortIcon field="warehouse"></p-sortIcon>
+
+                </th>
+
+                <th>
+
+                    Total
+
+                </th>
+
+                <th>
+
+                    Reserved
+
+                </th>
+
+                <th>
+
+                    Available
+
+                </th>
+
+                <th style="width:220px">
+
+                    Stock Level
+
+                </th>
+
+                <th>
+
+                    Status
+
+                </th>
+
+                <th style="width:120px">
+
+                    Action
+
+                </th>
+
+            </tr>
+
+        </ng-template>
+
+        <!-- ===================== -->
+        <!-- BODY -->
+        <!-- ===================== -->
+
+        <ng-template pTemplate="body" let-item>
+
+            <tr>
+
+                <td>
+
+                    <div class="font-semibold">
+
+                        {{ item.product }}
+
+                    </div>
+
+                    <small class="text-color-secondary">
+
+                        Product #{{ item.id }}
+
+                    </small>
+
+                </td>
+
+                <td>
+
+                    {{ item.warehouse }}
+
+                </td>
+
+                <td>
+
+                    {{ item.total }}
+
+                </td>
+
+                <td>
+
+                    {{ item.reserved }}
+
+                </td>
+
+                <td>
+
+                    <strong>
+
+                        {{ item.available }}
+
+                    </strong>
+
+                </td>
+
+                <td>
+
+                    <div class="flex flex-column gap-2">
+
+                        <p-progressBar [value]="item.stockPercent">
+
+                        </p-progressBar>
+
+                        <small>
+
+                            {{ item.stockPercent }}%
+
+                        </small>
+
+                    </div>
+
+                </td>
+
+                <td>
+
+                    <p-tag [value]="item.status" [severity]="getStatusSeverity(item.status)">
+
+                    </p-tag>
+
+                </td>
+
+                <td>
+
+                    <button pButton icon="pi pi-eye" rounded outlined severity="info" (click)="view(item)">
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </ng-template>
+
+        <!-- ===================== -->
+        <!-- EMPTY -->
+        <!-- ===================== -->
+
+        <ng-template pTemplate="emptymessage">
+
+            <tr>
+
+                <td colspan="8">
+
+                    <div class="text-center p-6">
+
+                        <i class="pi pi-box" style="font-size:3rem">
+
+                        </i>
+
+                        <h3 class="mt-3">
+
+                            Inventory Empty
+
+                        </h3>
+
+                        <p>
+
+                            No inventory data available.
+
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        </ng-template>
+
+    </p-table>
+
+</p-card>

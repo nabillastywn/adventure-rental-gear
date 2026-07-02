@@ -1,0 +1,115 @@
+services:
+  traefik:
+    image: traefik:v3.0
+    container_name: traefik
+
+    command:
+      - --api.dashboard=true
+      - --api.insecure=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+
+    ports:
+      - "80:80"
+      - "8080:8080"
+
+    volumes:
+      - "//var/run/docker.sock:/var/run/docker.sock:ro"
+
+  auth-service:
+    build: ./services/auth-service
+    container_name: auth-service
+    ports:
+      - "3001:3001"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.auth.rule=PathPrefix(`/auth`)"
+      - "traefik.http.services.auth.loadbalancer.server.port=3001"
+    networks:
+      - adventure-network
+
+  user-service:
+    build: ./services/user-service
+    container_name: user-service
+    ports:
+      - "3002:3002"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.user.rule=PathPrefix(`/users`)"
+      - "traefik.http.services.user.loadbalancer.server.port=3002"
+    networks:
+      - adventure-network
+
+  product-service:
+    build: ./services/product-service
+    container_name: product-service
+    ports:
+      - "3003:3003"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.product.rule=PathPrefix(`/products`)"
+      - "traefik.http.services.product.loadbalancer.server.port=3003"
+    networks:
+      - adventure-network
+  inventory-service:
+    build: ./services/inventory-service
+    container_name: inventory-service
+    ports:
+      - "3004:3004"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.inventory.rule=PathPrefix(`/inventory`)"
+      - "traefik.http.services.inventory.loadbalancer.server.port=3004"
+    networks:
+      - adventure-network
+  rental-service:
+    build: ./services/rental-service
+    container_name: rental-service
+    ports:
+      - "3005:3005"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.rental.rule=PathPrefix(`/rentals`)"
+      - "traefik.http.services.rental.loadbalancer.server.port=3005"
+    networks:
+      - adventure-network
+  payment-service:
+    build: ./services/payment-service
+    container_name: payment-service
+    ports:
+      - "3006:3006"
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.payment.rule=PathPrefix(`/payments`)"
+      - "traefik.http.services.payment.loadbalancer.server.port=3006"
+    networks:
+      - adventure-network
+  notification-service:
+    build: ./services/notification-service
+    container_name: notification-service
+    ports:
+      - "3007:3007"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.notification.rule=PathPrefix(`/notifications`)"
+      - "traefik.http.services.notification.loadbalancer.server.port=3007"
+    networks:
+      - adventure-network
+  review-service:
+    build: ./services/review-service
+    container_name: review-service
+    ports:
+      - "3008:3008"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.review.rule=PathPrefix(`/reviews`)"
+      - "traefik.http.services.review.loadbalancer.server.port=3008"
+    networks:
+      - adventure-network

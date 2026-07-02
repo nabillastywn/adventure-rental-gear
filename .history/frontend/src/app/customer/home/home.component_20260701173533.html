@@ -1,0 +1,28 @@
+<div class="grid">
+
+    <div class="col-12 md:col-3" *ngFor="let p of products">
+
+        <p-card [header]="p.name">
+
+            <div class="p-2">
+                <p><b>Category:</b> {{ p.category }}</p>
+                <p>{{ p.description }}</p>
+            </div>
+
+            <div class="flex justify-content-between align-items-center">
+                <span>Rp {{ p.rental_price }}</span>
+            </div>
+
+            <ng-template pTemplate="footer">
+                <button pButton label="Sewa" icon="pi pi-shopping-cart"></button>
+            </ng-template>
+
+        </p-card>
+
+    </div>
+
+</div>
+
+<div *ngIf="loading">
+    Loading products...
+</div>

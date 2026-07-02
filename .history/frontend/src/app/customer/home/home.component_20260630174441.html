@@ -1,0 +1,138 @@
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Adventure Starts Here</h1>
+
+        <p>
+            Rent premium camping and hiking gear
+            without spending millions.
+        </p>
+
+        <button pButton label="Explore Catalog" icon="pi pi-arrow-right" routerLink="/catalog">
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORY -->
+
+<section class="section">
+
+    <h2>Popular Categories</h2>
+
+    <div class="category-grid">
+
+        <div class="category-card">
+            🏕
+            <span>Camping</span>
+        </div>
+
+        <div class="category-card">
+            🎒
+            <span>Hiking</span>
+        </div>
+
+        <div class="category-card">
+            🥾
+            <span>Trekking</span>
+        </div>
+
+        <div class="category-card">
+            🛶
+            <span>Accessories</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURED -->
+
+<section class="section">
+
+    <h2>Featured Products</h2>
+
+    <div class="product-grid">
+
+        <p-card *ngFor="let product of featuredProducts">
+
+            <img [src]="product.image" class="product-image">
+
+            <h3>{{product.name}}</h3>
+
+            <!-- <p-rating [readonly]="true" [(ngModel)]="product.rating">
+            </p-rating> -->
+
+            <h4>
+
+                Rp {{product.price | number}}
+
+                <small>/day</small>
+
+            </h4>
+
+            <p-tag [severity]="product.available ? 'success' : 'danger'"
+                [value]="product.available ? 'Available' : 'Unavailable'">
+            </p-tag>
+
+            <br><br>
+
+            <button pButton label="View Detail" [routerLink]="['/product', product.id]">
+            </button>
+
+        </p-card>
+
+    </div>
+
+</section>
+
+
+<!-- WHY -->
+
+<section class="section">
+
+    <h2>Why Choose Us?</h2>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+
+            🚚
+
+            <h3>Fast Delivery</h3>
+
+        </div>
+
+        <div class="why-card">
+
+            🛡
+
+            <h3>Premium Quality</h3>
+
+        </div>
+
+        <div class="why-card">
+
+            💰
+
+            <h3>Affordable Price</h3>
+
+        </div>
+
+        <div class="why-card">
+
+            📞
+
+            <h3>24/7 Support</h3>
+
+        </div>
+
+    </div>
+
+</section>
